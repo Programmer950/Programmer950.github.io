@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TabSwitch – Alt-Tab for Browser Tabs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter, sans-serif;
+}
+
+body{
+background:#03040a;
+color:#e5e7eb;
+overflow-x:hidden;
+}
+
+/* ---------- BACKGROUND ---------- */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+background:
+linear-gradient(120deg,#02030a,#06081a,#02030a);
+}
+
+/* animated glow blobs */
+
+.bg::before{
+content:"";
+position:absolute;
+width:800px;
+height:800px;
+background:radial-gradient(circle,#3b82f650,transparent 60%);
+top:-200px;
+left:-200px;
+filter:blur(140px);
+animation:float1 18s infinite alternate ease-in-out;
+}
+
+.bg::after{
+content:"";
+position:absolute;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#8b5cf650,transparent 60%);
+bottom:-200px;
+right:-200px;
+filter:blur(140px);
+animation:float2 20s infinite alternate ease-in-out;
+}
+
+/* subtle grid */
+
+.grid{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+
+background-image:
+linear-gradient(#ffffff08 1px, transparent 1px),
+linear-gradient(90deg,#ffffff08 1px, transparent 1px);
+
+background-size:42px 42px;
+
+opacity:.25;
+
+animation:gridMove 40s linear infinite;
+}
+
+/* ---------- BACKGROUND ANIMATIONS ---------- */
+
+@keyframes float1{
+from{transform:translateY(0px) translateX(0px)}
+to{transform:translateY(120px) translateX(60px)}
+}
+
+@keyframes float2{
+from{transform:translateY(0px) translateX(0px)}
+to{transform:translateY(-120px) translateX(-60px)}
+}
+
+@keyframes gridMove{
+from{transform:translateY(0px)}
+to{transform:translateY(42px)}
+}
+
+/* ---------- NAV ---------- */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:26px 10%;
+border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.logo{
+font-size:20px;
+font-weight:600;
+color:#60a5fa;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#9ca3af;
+margin-left:26px;
+font-size:14px;
+transition:.2s;
+}
+
+.nav-links a:hover{
+color:white;
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+text-align:center;
+padding:150px 20px;
+max-width:900px;
+margin:auto;
+}
+
+.hero h1{
+font-size:64px;
+font-weight:600;
+margin-bottom:20px;
+
+background:linear-gradient(90deg,#60a5fa,#818cf8,#c084fc);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+font-size:19px;
+color:#9ca3af;
+margin-bottom:42px;
+}
+
+/* ---------- BUTTON ---------- */
+
+.cta{
+display:inline-block;
+
+padding:16px 36px;
+border-radius:10px;
+
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+color:white;
+text-decoration:none;
+font-weight:500;
+
+transition:transform .2s ease, box-shadow .2s ease;
+
+box-shadow:0 6px 20px rgba(79,70,229,.35);
+}
+
+.cta:hover{
+transform:scale(1.06);
+box-shadow:0 10px 28px rgba(79,70,229,.45);
+}
+
+/* ---------- FEATURES ---------- */
+
+.features{
+padding:110px 10%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:28px;
+}
+
+.feature{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.07);
+border-radius:14px;
+padding:30px;
+
+transition:.25s;
+}
+
+.feature:hover{
+transform:translateY(-6px);
+border-color:#6366f1;
+}
+
+.feature-icon{
+margin-bottom:14px;
+color:#60a5fa;
+}
+
+.feature h3{
+margin-bottom:10px;
+}
+
+.feature p{
+font-size:14px;
+color:#9ca3af;
+line-height:1.6;
+}
+
+/* ---------- DEMO ---------- */
+
+.demo{
+text-align:center;
+padding:110px 10%;
+}
+
+.demo h2{
+font-size:34px;
+margin-bottom:40px;
+}
+
+.demo-box{
+    height:640px;
+    border-radius:16px;
+    overflow:hidden;
+
+    background:#000;
+
+    border:1px solid rgba(255,255,255,0.06);
+}
+
+/* ---------- FOOTER ---------- */
+
+footer{
+margin-top:80px;
+padding:40px;
+
+border-top:1px solid rgba(255,255,255,0.06);
+
+text-align:center;
+font-size:14px;
+color:#9ca3af;
+}
+
+footer a{
+text-decoration:none;
+color:#9ca3af;
+margin:0 12px;
+}
+
+footer a:hover{
+color:white;
+}
+
+.support{
+margin-top:12px;
+font-size:13px;
+color:#6b7280;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="grid"></div>
+
+<nav>
+
+<div class="logo">TabSwitch</div>
+
+<div class="nav-links">
+<a href="#features">Features</a>
+<a href="#">Install</a>
+<a href="privacy.html">Privacy</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Alt-Tab for Browser Tabs</h1>
+
+<p>
+TabSwitch brings the familiar Windows Alt-Tab experience directly to your browser.  
+Switch tabs instantly with your keyboard and stay in your workflow.
+</p>
+
+<a class="cta" href="#">Add to Chrome</a>
+
+</section>
+
+<section id="features" class="features">
+
+<div class="feature">
+<div class="feature-icon"><i data-lucide="zap"></i></div>
+<h3>Instant Switching</h3>
+<p>Switch between tabs instantly using keyboard shortcuts without touching the mouse.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon"><i data-lucide="layout-grid"></i></div>
+<h3>Visual Tab Switcher</h3>
+<p>See a clean interface showing all open tabs similar to the OS task switcher.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon"><i data-lucide="keyboard"></i></div>
+<h3>Keyboard Focused</h3>
+<p>Built for developers and productivity users who prefer keyboard workflows.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon"><i data-lucide="rocket"></i></div>
+<h3>Lightweight</h3>
+<p>No tracking, minimal permissions, and extremely fast performance.</p>
+</div>
+
+</section>
+
+<section class="demo">
+
+<h2>See TabSwitch in Action</h2>
+
+<div class="demo-box">
+    <div style="position:relative;aspect-ratio:16/9;">
+        <iframe
+                loading="lazy" title="Gumlet video player"
+                src="https://play.gumlet.io/embed/69b6a896bf83f6c336e4c8c8?background=false&autoplay=true&loop=true&disable_player_controls=true"
+                style="border:none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
+                referrerpolicy="origin"
+                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;">
+        </iframe>
+    </div>
+</div>
+
+</section>
+
+<footer>
+
+© 2026 TabSwitch
+
+<br><br>
+
+<a href="privacy.html">Privacy Policy</a>
+<a href="#">Chrome Web Store</a>
+<a href="#">GitHub</a>
+
+<div class="support">
+Support: codesync.support@gmail.com
+</div>
+
+</footer>
+
+<script>
+lucide.createIcons();
+</script>
+
+</body>
+</html>
